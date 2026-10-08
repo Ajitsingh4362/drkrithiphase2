@@ -579,6 +579,7 @@
 .admin-badge-success, .admin-badge-confirmed { background: rgba(30,111,106,0.12); color: var(--teal); }
 .admin-badge-muted, .admin-badge-pending { background: rgba(199,166,106,0.15); color: #9c7a3c; }
 .admin-badge-cancelled { background: rgba(192,57,43,0.1); color: #c0392b; }
+.admin-badge-event { background: rgba(14,116,144,0.12); color: #0e7490; }
 
 .admin-list { background: var(--white); border: 1px solid rgba(15,39,68,0.08); border-radius: 2px; overflow: hidden; }
 .admin-list-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 24px; border-bottom: 1px solid rgba(15,39,68,0.06); flex-wrap: wrap; }

@@ -8,6 +8,7 @@ import About from './pages/About'
 import Programs from './pages/Programs'
 import Specializations from './pages/Specializations'
 import Contact from './pages/Contact'
+import Events from './pages/Events'
 import Blog from './pages/Blog'
 import BlogPost from './pages/BlogPost'
 import Gallery from './pages/Gallery'
@@ -30,6 +31,7 @@ function Layout() {
         <Route path="/programs" element={<Programs />} />
         <Route path="/specializations" element={<Specializations />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/events" element={<Events />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogPost />} />
         <Route path="/gallery" element={<Gallery />} />

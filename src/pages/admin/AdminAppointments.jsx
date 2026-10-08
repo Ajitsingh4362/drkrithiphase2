@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import { sendOrOpenWhatsApp, cleanPhone } from '../../lib/whatsappBridge'
 
-const TABS = ['all', 'pending', 'confirmed', 'cancelled']
+const TABS = ['all', 'pending', 'confirmed', 'cancelled', 'events']
+const isEvent = a => (a.service || '').startsWith('Event:')
 
 export default function AdminAppointments() {
   const [appts, setAppts] = useState([])
@@ -42,7 +43,9 @@ export default function AdminAppointments() {
     if (status === 'confirmed') {
       const dateStr = appt.preferred_date ? new Date(appt.preferred_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : 'a date our team will confirm'
       const timeStr = appt.preferred_time ? ` at ${appt.preferred_time}` : ''
-      const msg = `Hi ${appt.name}, this is Mind Motion Matrix confirming your appointment with Dr. Kirthi Kakade for ${appt.service || 'consultation'} on ${dateStr}${timeStr}. Looking forward to seeing you! 🌿`
+      const msg = isEvent(appt)
+        ? `Hi ${appt.name}, your seat for ${appt.service.replace('Event: ', '')} on ${dateStr}${timeStr} is confirmed! ✅ We have received your payment. See you there — Mind Motion Matrix 🌊`
+        : `Hi ${appt.name}, this is Mind Motion Matrix confirming your appointment with Dr. Kirthi Kakade for ${appt.service || 'consultation'} on ${dateStr}${timeStr}. Looking forward to seeing you! 🌿`
       // Sends automatically if the WhatsApp bridge (Settings → WhatsApp tab) is connected,
       // otherwise falls back to opening a wa.me link with the message ready to send.
       sendOrOpenWhatsApp(appt.phone, msg)
@@ -54,8 +57,8 @@ export default function AdminAppointments() {
     await supabase.from('appointments').update({ admin_notes: notes }).eq('id', id)
   }
 
-  const shown = tab === 'all' ? appts : appts.filter(a => a.status === tab)
-  const counts = { all: appts.length, pending: appts.filter(a => a.status === 'pending').length, confirmed: appts.filter(a => a.status === 'confirmed').length, cancelled: appts.filter(a => a.status === 'cancelled').length }
+  const shown = tab === 'all' ? appts : tab === 'events' ? appts.filter(isEvent) : appts.filter(a => a.status === tab)
+  const counts = { all: appts.length, pending: appts.filter(a => a.status === 'pending').length, confirmed: appts.filter(a => a.status === 'confirmed').length, cancelled: appts.filter(a => a.status === 'cancelled').length, events: appts.filter(isEvent).length }
   const fmt = d => d ? new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '—'
 
   return (
@@ -81,10 +84,11 @@ export default function AdminAppointments() {
               <div className="admin-appt-main">
                 <div className="admin-appt-top">
                   <p className="admin-appt-name">{a.name}</p>
+                  {isEvent(a) && <span className="admin-badge admin-badge-event">🎟️ Event</span>}
                   <span className={`admin-badge admin-badge-${a.status}`}>{a.status}</span>
                 </div>
                 <p className="admin-appt-line">📞 {a.phone}{a.email ? ` · ✉️ ${a.email}` : ''}</p>
-                <p className="admin-appt-line">🩺 {a.service || 'General consultation'}</p>
+                <p className="admin-appt-line">{isEvent(a) ? '🎟️' : '🩺'} {a.service || 'General consultation'}</p>
                 <p className="admin-appt-line">📅 {fmt(a.preferred_date)} {a.preferred_time ? `· ${a.preferred_time}` : ''}</p>
                 {a.message && <p className="admin-appt-message">"{a.message}"</p>}
                 <p className="admin-appt-line admin-appt-created">Requested {new Date(a.created_at).toLocaleString('en-IN')}</p>
