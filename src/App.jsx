@@ -1,8 +1,9 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import WhatsAppFloat from './components/WhatsAppFloat'
+import MobileActionBar from './components/MobileActionBar'
 import Home from './pages/Home'
 import About from './pages/About'
 import Programs from './pages/Programs'
@@ -21,6 +22,12 @@ import Admin from './pages/Admin'
 function Layout() {
   const loc = useLocation()
   const isAdmin = loc.pathname.startsWith('/admin')
+
+  // Mobile bar ki height jitna body padding (sirf public pages par)
+  useEffect(() => {
+    document.body.classList.toggle('has-mobile-bar', !isAdmin)
+    return () => document.body.classList.remove('has-mobile-bar')
+  }, [isAdmin])
 
   return (
     <>
@@ -43,6 +50,7 @@ function Layout() {
       </Routes>
       {!isAdmin && <Footer />}
       {!isAdmin && <WhatsAppFloat />}
+      {!isAdmin && <MobileActionBar />}
     </>
   )
 }

@@ -137,3 +137,40 @@ img { max-width: 100%; display: block; }
     grid-template-columns: 1fr !important;
   }
 }
+/* ── Mobile Call | WhatsApp | Book bar ── */
+.mobile-action-bar { display: none; }
+@media (max-width: 768px) {
+  .mobile-action-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 999;
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    height: calc(64px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: #fff;
+    border-top: 1px solid rgba(15, 39, 68, 0.1);
+    box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.08);
+  }
+  .mab-btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    font-family: var(--font-body); font-size: 13px; font-weight: 700;
+    text-decoration: none; -webkit-tap-highlight-color: transparent;
+    transition: background 0.15s ease;
+  }
+  .mab-call { color: var(--navy-800); }
+  .mab-call:active { background: #eef1f5; }
+  .mab-wa {
+    color: #128C7E;
+    border-left: 1px solid rgba(15, 39, 68, 0.1);
+    border-right: 1px solid rgba(15, 39, 68, 0.1);
+  }
+  .mab-wa:active { background: #e8f5f3; }
+  .mab-book {
+    color: var(--navy-900);
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  }
+  .mab-book:active { background: linear-gradient(135deg, var(--gold), #b08f52); }
+
+  /* Footer / last content bar ke peeche na chhupe */
+  body.has-mobile-bar { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+  /* Floating WhatsApp button mobile par bar se replace */
+  .whatsapp-float { display: none !important; }
+}
