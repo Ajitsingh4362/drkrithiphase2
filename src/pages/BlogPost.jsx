@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
+import { applySeo } from '../seo'
 
 export default function BlogPost() {
   const ref = useRef(null)
@@ -14,7 +15,17 @@ export default function BlogPost() {
     supabase.from('blog_posts').select('*').eq('slug', slug).eq('published', true).single()
       .then(({ data }) => {
         if (!data) setNotFound(true)
-        else setPost(data)
+        else {
+          setPost(data)
+          const text = (data.excerpt || data.content || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+          applySeo({
+            title: `${data.title} | Dr. Kirthi Kakade — Mind Motion Matrix`,
+            description: text.slice(0, 155),
+            path: `/blog/${data.slug}`,
+            image: data.cover_image || undefined,
+            type: 'article',
+          })
+        }
         setLoading(false)
       })
   }, [slug])

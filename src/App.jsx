@@ -18,10 +18,12 @@ import Terms from './pages/Terms'
 import PrivacyPolicy from './pages/PrivacyPolicy'
 import RefundPolicy from './pages/RefundPolicy'
 import Admin from './pages/Admin'
+import { useRouteSeo } from './seo'
 
 function Layout() {
   const loc = useLocation()
   const isAdmin = loc.pathname.startsWith('/admin')
+  useRouteSeo(loc.pathname)
 
   // Mobile bar ki height jitna body padding (sirf public pages par)
   useEffect(() => {
