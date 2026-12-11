@@ -11,6 +11,7 @@ import AdminPatients from './admin/AdminPatients'
 import AdminOldPatients from './admin/AdminOldPatients'
 import AdminPatientProfile from './admin/AdminPatientProfile'
 import AdminAnalytics from './admin/AdminAnalytics'
+import AdminGoogleAnalytics from './admin/AdminGoogleAnalytics'
 import AdminCalendar from './admin/AdminCalendar'
 import AdminTestimonials from './admin/AdminTestimonials'
 import AdminDoctors from './admin/AdminDoctors'
@@ -239,6 +240,7 @@ export default function Admin() {
 
   const navItems = [
     { to: '/admin/analytics', label: 'Analytics', icon: '📈' },
+    { to: '/admin/google-analytics', label: 'Google Analytics', icon: '🌐' },
     { to: '/admin/calendar', label: 'Calendar', icon: '📅' },
     { to: '/admin/patients', label: 'Patients', icon: '👥' },
     { to: '/admin/old-patients', label: 'Old Patients', icon: '🗂️' },
@@ -282,6 +284,7 @@ export default function Admin() {
         <Routes>
           <Route index element={<Navigate to="analytics" replace />} />
           <Route path="analytics" element={<AdminAnalytics />} />
+          <Route path="google-analytics" element={<AdminGoogleAnalytics />} />
           <Route path="calendar" element={<AdminCalendar />} />
           <Route path="patients" element={<AdminPatients />} />
           <Route path="patients/:id" element={<AdminPatientProfile />} />
