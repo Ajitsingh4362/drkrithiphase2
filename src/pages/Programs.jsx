@@ -48,14 +48,6 @@ const PROGRAMS = [
   },
 ]
 
-const PACKAGES = [
-  { icon: '⚖️', name: 'Weight Loss Journey', duration: '3–6 Months', desc: 'A structured, personalised weight-management journey that looks at nutrition, activity, sleep, stress, hormonal and gut health, and your relationship with food.' },
-  { icon: '🎗️', name: 'Oncology Support — Stage 1–2 Cancer', duration: '3–6 Months', desc: 'Supportive, complementary care alongside your primary oncology treatment: nutrition and lifestyle guidance, emotional and family counselling, and carefully assessed supportive care.' },
-  { icon: '🎗️', name: 'Oncology Support — Stage 3–4 Cancer', duration: '3–12 Months', desc: 'Longer-term supportive care for advanced stages, coordinated with the treating oncology team, with focus on quality of life, coping, nutrition and family support.' },
-  { icon: '🤱', name: 'Prenatal & Postnatal Mother and Child Care', duration: '3–6 Months', desc: 'Care and support for mother and child before and after birth: physical recovery, emotional wellbeing, nutrition and early child-care guidance.' },
-  { icon: '🫁', name: 'Chronic Health Issues (Kidney & Respiratory)', duration: '3–6 Months', desc: 'Supportive care for long-standing kidney and respiratory concerns, alongside your ongoing medical care, with lifestyle, nutrition and wellbeing support.' },
-]
-
 const WHY = [
   '15+ Years of Clinical Experience',
   '1000+ Lives Impacted',
@@ -181,34 +173,6 @@ export default function Programs() {
                 </div>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CARE PACKAGES */}
-      <section style={{ padding: '100px 0', background: 'var(--white)' }}>
-        <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '56px' }}>
-            <span className="section-tag">Packages</span>
-            <div className="gold-line center" />
-            <h2 className="section-title">Care Packages</h2>
-            <p className="section-desc" style={{ margin: '0 auto' }}>
-              Time-bound, personalised care packages. Each begins with a detailed assessment of your health needs.
-            </p>
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: '20px' }}>
-            {PACKAGES.map((pk, i) => (
-              <div key={i} style={{ background: 'var(--ivory)', border: '1px solid rgba(15,39,68,0.08)', borderTop: '3px solid var(--gold)', padding: '28px 26px', display: 'flex', flexDirection: 'column' }}>
-                <div style={{ fontSize: '30px', marginBottom: '12px' }}>{pk.icon}</div>
-                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '20px', fontWeight: 600, color: 'var(--navy-800)', marginBottom: '8px', lineHeight: 1.3 }}>{pk.name}</h3>
-                <div style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase', color: 'var(--teal)', marginBottom: '14px' }}>Duration: {pk.duration}</div>
-                <p style={{ fontSize: '16px', color: 'var(--text-muted)', lineHeight: 1.75, marginBottom: '20px', flex: 1 }}>{pk.desc}</p>
-                <Link to="/contact"><button className="btn-outline-dark" style={{ fontSize: '11px', padding: '11px 24px' }}>Enquire Now</button></Link>
-              </div>
-            ))}
-          </div>
-          <div style={{ marginTop: '36px', background: 'rgba(199,166,106,0.1)', border: '1px solid rgba(199,166,106,0.4)', padding: '22px 26px', fontSize: '15px', color: 'var(--navy-800)', lineHeight: 1.8 }}>
-            <strong>Disclaimer:</strong> Package amounts differ and are subject to terms and conditions. A personalised assessment and analysis is mandatory and will determine the package and amount. All treatments under these packages are subject to <Link to="/terms-and-conditions" style={{ color: 'var(--teal)', fontWeight: 600 }}>terms and conditions</Link>.
           </div>
         </div>
       </section>

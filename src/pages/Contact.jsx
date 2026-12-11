@@ -18,11 +18,6 @@ const PROGRAMS = [
   'Fertility & Women\'s Wellness Program',
   'Liver & Digestive Restoration Program',
   'Mind-Body Medicine Program',
-  'Weight Loss Journey (3-6 Months)',
-  'Satvam Oncology Support - Stage 1-2',
-  'Satvam Oncology Support - Stage 3-4',
-  'Prenatal & Postnatal Mother and Child Care',
-  'Chronic Health Issues (Kidney & Respiratory)',
   'General Consultation',
 ]
 

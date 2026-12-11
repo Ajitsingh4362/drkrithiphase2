@@ -1,9 +1,6 @@
 import React from 'react'
 import { NavLink } from 'react-router-dom'
 
-// GST registration number - fill in to show it in the footer
-const GSTIN = ''
-
 export default function Footer() {
   return (
     <footer style={{ background: 'linear-gradient(160deg, var(--navy-700) 0%, var(--navy-800) 100%)', borderTop: '3px solid var(--teal)', padding: '60px 0 24px' }}>
@@ -106,7 +103,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div style={{ borderTop: '1px solid rgba(30,111,106,0.25)', paddingTop: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
           <p style={{ fontSize: '12px', color: 'rgba(255,255,255,0.55)' }}>© {new Date().getFullYear()} Mind Motion Matrix. Dr. Kirthi Kakade. All rights reserved.</p>
-          <p style={{ fontSize: '12px', color: 'rgba(255,255,255,0.55)' }}>{GSTIN && <>GSTIN: {GSTIN} · </>}Bangalore, India</p>
+          <p style={{ fontSize: '12px', color: 'rgba(255,255,255,0.55)' }}>Bangalore, India</p>
         </div>
       </div>
     </footer>
