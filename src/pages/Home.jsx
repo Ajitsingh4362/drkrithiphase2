@@ -22,7 +22,7 @@ const HIGHLIGHTS = [
 ]
 
 const WHY = [
-  '15+ Years Clinical Experience',
+  '16+ Years Clinical Experience',
   'International Training — India & Australia',
   'Homeopathy + Psychotherapy Integration',
   'Personalised Healing Roadmaps',
@@ -345,7 +345,7 @@ export default function Home() {
                 lineHeight: '1.85', maxWidth: '520px', marginBottom: '14px',
                 fontFamily: 'var(--font-body)', fontWeight: 400,
               }}>
-                Combining 15+ years of expertise in Homeopathy, Psychotherapy, Women's Health,
+                Combining 16+ years of expertise in Homeopathy, Psychotherapy, Women's Health,
                 and Integrative Healing Sciences — helping individuals reclaim health and vitality
                 even when conventional pathways seem exhausted.
               </p>
@@ -383,7 +383,7 @@ export default function Home() {
                 paddingTop: '36px', borderTop: '1px solid rgba(30,111,106,0.2)',
               }}>
                 {[
-                  { num: '15+', label: 'Years Experience' },
+                  { num: '16+', label: 'Years Experience' },
                   { num: '1000+', label: 'Lives Impacted' },
                   { num: '6', label: 'Healing Disciplines' },
                 ].map((s, i) => (
