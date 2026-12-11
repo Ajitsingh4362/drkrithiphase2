@@ -57,7 +57,7 @@ const PACKAGES = [
 ]
 
 const WHY = [
-  '16+ Years of Clinical Experience',
+  '15+ Years of Clinical Experience',
   '1000+ Lives Impacted',
   'Expertise in Homeopathy & Psychotherapy',
   'Fertility & Women\'s Health Specialist',
@@ -90,7 +90,7 @@ export default function Programs() {
             Where Science, Psychology & Holistic Healing Meet
           </p>
           <p style={{ fontSize: '17px', color: 'var(--text-muted)', maxWidth: '640px', lineHeight: '1.9', fontWeight: 400, fontFamily: 'var(--font-body)' }}>
-            With over 16 years of experience in Homeopathy, Psychotherapy, Emotional Wellness, and Integrative Healing Sciences, I work with individuals seeking deeper and sustainable healing beyond temporary symptom management.
+            With over 15 years of experience in Homeopathy, Psychotherapy, Emotional Wellness, and Integrative Healing Sciences, I work with individuals seeking deeper and sustainable healing beyond temporary symptom management.
           </p>
         </div>
       </section>

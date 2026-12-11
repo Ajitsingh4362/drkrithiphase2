@@ -75,7 +75,7 @@ export default function Specializations() {
             Where Science, Psychology & Holistic Healing Meet
           </p>
           <p style={{ fontSize: '17px', color: 'var(--text-muted)', maxWidth: '620px', lineHeight: '1.9', fontWeight: 400, fontFamily: 'var(--font-body)', marginBottom: '16px' }}>
-            With over 16 years of experience in Homeopathy, Psychotherapy, Emotional Wellness, and Integrative Healing Sciences, I work with individuals who are seeking deeper and sustainable healing beyond temporary symptom management.
+            With over 15 years of experience in Homeopathy, Psychotherapy, Emotional Wellness, and Integrative Healing Sciences, I work with individuals who are seeking deeper and sustainable healing beyond temporary symptom management.
           </p>
           <p style={{ fontSize: '17px', color: 'var(--text-light)', maxWidth: '620px', lineHeight: '1.9', fontWeight: 400, fontFamily: 'var(--font-body)', marginBottom: '16px' }}>
             My approach combines evidence-informed homeopathic care, mind-body interventions, emotional resilience coaching, lifestyle transformation, and complementary healing modalities to help individuals restore balance, vitality, and overall well-being.
@@ -152,7 +152,7 @@ export default function Specializations() {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '2px' }}>
             {[
-              '16+ Years of Clinical Experience',
+              '15+ Years of Clinical Experience',
               '1000+ Lives Impacted',
               'Expertise in Homeopathy & Psychotherapy',
               'Fertility & Women\'s Health Specialist',
