@@ -2,7 +2,7 @@ import React from 'react'
 import { NavLink } from 'react-router-dom'
 
 // GST registration number - fill in to show it in the footer
-const GSTIN = '29CYKPK3183L1ZR'
+const GSTIN = ''
 
 export default function Footer() {
   return (
