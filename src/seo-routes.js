@@ -34,7 +34,11 @@ export const ROUTES = {
   },
   '/programs': {
     title: 'Health Programs & Packages | Mind Motion Matrix, Bangalore',
-    description: 'Personalised integrative health programs for fertility, cancer recovery support, chronic illness and wellbeing with Dr. Kirthi Kakade in Bangalore.',
+    description: 'Personalised health programs and care packages: weight loss, oncology support, prenatal and postnatal care, chronic illness and fertility programs with Dr. Kirthi Kakade in Bangalore.',
+  },
+  '/satvam': {
+    title: 'Satvam Integrative Oncology | Supportive Cancer Care in Bangalore',
+    description: 'Satvam Integrative Oncology offers supportive, complementary care alongside cancer treatment: nutrition, counselling, family support and wellbeing in Bangalore.',
   },
   '/events': {
     title: 'Events & Workshops | Mind Motion Matrix, Bangalore',
@@ -62,7 +66,7 @@ export const ROUTES = {
 }
 
 // Sitemap priority per route
-export const PRIORITY = { '/': '1.0', '/contact': '0.9', '/about': '0.9', '/programs': '0.9', '/specializations': '0.9', '/blog': '0.8', '/faq': '0.7', '/events': '0.7', '/gallery': '0.5' }
+export const PRIORITY = { '/': '1.0', '/contact': '0.9', '/about': '0.9', '/programs': '0.9', '/satvam': '0.9', '/specializations': '0.9', '/blog': '0.8', '/faq': '0.7', '/events': '0.7', '/gallery': '0.5' }
 
 export function clinicSchema() {
   return {
