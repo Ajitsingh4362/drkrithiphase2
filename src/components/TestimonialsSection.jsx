@@ -87,32 +87,43 @@ function TestimonialCard({ t }) {
   )
 }
 
-export default function TestimonialsSection() {
+// Satvam (oncology) testimonials ko program naam se pehchaante hain
+export function isSatvamTestimonial(t) {
+  return /satvam|oncology|cancer/i.test(t.program || '')
+}
+
+// brand: 'all' (home, featured only) | 'mmm' | 'satvam'
+export default function TestimonialsSection({ brand = 'all', tag = 'Patient Stories', heading = 'Real People. Real Transformations.', subheading = 'Every healing journey is unique.', background = 'var(--ivory)' }) {
   const [testimonials, setTestimonials] = useState([])
 
   useEffect(() => {
-    supabase.from('testimonials').select('*')
-      .eq('visible', true).eq('featured', true)
-      .order('sort_order').limit(15)
-      .then(({ data }) => setTestimonials(data || []))
-  }, [])
+    let q = supabase.from('testimonials').select('*').eq('visible', true)
+    if (brand === 'all') q = q.eq('featured', true)
+    q.order('sort_order').limit(brand === 'all' ? 15 : 60)
+      .then(({ data }) => {
+        let list = data || []
+        if (brand === 'satvam') list = list.filter(isSatvamTestimonial)
+        if (brand === 'mmm') list = list.filter(t => !isSatvamTestimonial(t))
+        setTestimonials(list)
+      })
+  }, [brand])
 
   if (!testimonials.length) return null
 
   const avgRating = (testimonials.reduce((s, t) => s + (t.rating || 0), 0) / testimonials.length).toFixed(1)
 
   return (
-    <section style={{ padding: '90px 0', background: 'var(--ivory)', position: 'relative' }}>
+    <section style={{ padding: '90px 0', background, position: 'relative' }}>
       <div className="container" style={{ position: 'relative', zIndex: 1 }}>
         {/* Header */}
         <div style={{ textAlign: 'center', marginBottom: '52px' }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
             <div style={{ width: '32px', height: '1px', background: 'var(--gold)' }} />
-            <span style={{ fontSize: '11px', fontFamily: 'var(--font-body)', fontWeight: 600, color: 'var(--gold-deep, #9c7a3c)', letterSpacing: '2.5px', textTransform: 'uppercase' }}>Patient Stories</span>
+            <span style={{ fontSize: '11px', fontFamily: 'var(--font-body)', fontWeight: 600, color: 'var(--gold-deep, #9c7a3c)', letterSpacing: '2.5px', textTransform: 'uppercase' }}>{tag}</span>
             <div style={{ width: '32px', height: '1px', background: 'var(--gold)' }} />
           </div>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 4vw, 44px)', color: 'var(--navy-800)', fontWeight: 600, margin: '0 0 12px', letterSpacing: '0.02em' }}>Real People. Real Transformations.</h2>
-          <p style={{ fontSize: '17px', color: 'var(--text-muted)', fontFamily: 'var(--font-body)', fontWeight: 400, marginBottom: '10px' }}>Every healing journey is unique.</p>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 4vw, 44px)', color: 'var(--navy-800)', fontWeight: 600, margin: '0 0 12px', letterSpacing: '0.02em' }}>{heading}</h2>
+          <p style={{ fontSize: '17px', color: 'var(--text-muted)', fontFamily: 'var(--font-body)', fontWeight: 400, marginBottom: '10px' }}>{subheading}</p>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
             <span style={{ color: '#C7A66A', fontSize: '15px' }}>{'★'.repeat(Math.round(avgRating))}</span>
             <span style={{ fontSize: '13px', color: 'var(--navy-800)', fontFamily: 'var(--font-body)', fontWeight: 600 }}>{avgRating} / 5</span>

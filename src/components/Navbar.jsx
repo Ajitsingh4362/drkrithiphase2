@@ -24,6 +24,7 @@ export default function Navbar() {
     { to: '/about', label: 'About' },
     { to: '/specializations', label: 'Specializations' },
     { to: '/programs', label: 'Programs' },
+    { to: '/satvam', label: 'Satvam' },
     { to: '/events', label: 'Events' },
     { to: '/blog', label: 'Blog' },
     { to: '/gallery', label: 'Gallery' },
