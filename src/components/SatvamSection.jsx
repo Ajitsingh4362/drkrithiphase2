@@ -133,7 +133,7 @@ export default function SatvamSection() {
         </div>
 
         <div style={{ textAlign: 'center' }}>
-          <Link to="/contact">
+          <Link to="/satvam">
             <button
               style={{
                 background: 'var(--gold)', color: '#1f3d2b', border: 'none',

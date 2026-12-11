@@ -3,7 +3,10 @@ import { supabase } from '../../lib/supabase'
 
 const PROGRAMS = [
   'Fertility Revival Program',
+  'Satvam Integrative Oncology',
   'Cancer Recovery Program',
+  'Weight Loss Journey',
+  'Prenatal & Postnatal Care',
   'Chronic Illness Program',
   'Allied Healing Sciences',
   'General Consultation',
